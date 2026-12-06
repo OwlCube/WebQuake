@@ -127,8 +127,11 @@ COM.CheckRegistered = function()
 	Con.Print('Playing registered version.\n');
 };
 
+// Initiate Argument to starting game
 COM.InitArgv = function(argv)
 {
+	console.log("COM.InitArgv");
+	// join all argument into a single string
 	COM.cmdline = (argv.join(' ') + ' ').substring(0, 256);
 	var i;
 	for (i = 0; i < argv.length; ++i)
@@ -149,10 +152,12 @@ COM.InitArgv = function(argv)
 		COM.hipnotic = true;
 		COM.standard_quake = false;
 	}
+	console.log(COM.argv);
 };
 
 COM.Init = function()
 {
+	console.log('COM.Init\n');
 	if ((document.location.protocol !== 'http:') && (document.location.protocol !== 'https:'))
 		Sys.Error('Protocol is ' + document.location.protocol + ', not http: or https:');
 
@@ -199,10 +204,10 @@ COM.WriteFile = function(filename, data, len)
 	}
 	catch (e)
 	{
-		Sys.Print('COM.WriteFile: failed on ' + filename + '\n');
+		console.log('COM.WriteFile: failed on ' + filename + '\n');
 		return;
 	}
-	Sys.Print('COM.WriteFile: ' + filename + '\n');
+	console.log('COM.WriteFile: ' + filename + '\n');
 	return true;
 };
 
@@ -215,10 +220,10 @@ COM.WriteTextFile = function(filename, data)
 	}
 	catch (e)
 	{
-		Sys.Print('COM.WriteTextFile: failed on ' + filename + '\n');
+		console.log('COM.WriteTextFile: failed on ' + filename + '\n');
 		return;
 	}
-	Sys.Print('COM.WriteTextFile: ' + filename + '\n');
+	console.log('COM.WriteTextFile: ' + filename + '\n');
 	return true;
 };
 
@@ -228,6 +233,8 @@ COM.LoadFile = function(filename)
 	var xhr = new XMLHttpRequest();
 	xhr.overrideMimeType('text/plain; charset=x-user-defined');
 	var i, j, k, search, netpath, pak, file, data;
+
+	//console.log('Loading PackFiles...\n');
 	Draw.BeginDisc();
 	for (i = COM.searchpaths.length - 1; i >= 0; --i)
 	{
@@ -236,7 +243,7 @@ COM.LoadFile = function(filename)
 		data = localStorage.getItem('Quake.' + netpath);
 		if (data != null)
 		{
-			Sys.Print('FindFile: ' + netpath + '\n');
+			console.log('FindFile: ' + netpath + '\n');
 			Draw.EndDisc();
 			return Q.strmem(data);
 		}
@@ -258,10 +265,12 @@ COM.LoadFile = function(filename)
 				xhr.send();
 				if ((xhr.status >= 200) && (xhr.status <= 299) && (xhr.responseText.length === file.filelen))
 				{
-					Sys.Print('PackFile: ' + search.filename + '/pak' + j + '.pak : ' + filename + '\n')
+					// Useful to debug file loading, otherwise too verbose
+					console.log('PackFile: ' + search.filename + '/pak' + j + '.pak : ' + filename + '\n')
 					Draw.EndDisc();
 					return Q.strmem(xhr.responseText);
 				}
+				console.log('PackFile loading Complete?\n');
 				break;
 			}
 		}
@@ -269,12 +278,12 @@ COM.LoadFile = function(filename)
 		xhr.send();
 		if ((xhr.status >= 200) && (xhr.status <= 299))
 		{
-			Sys.Print('FindFile: ' + netpath + '\n');
+			console.log('FindFile: ' + netpath + '\n');
 			Draw.EndDisc();
 			return Q.strmem(xhr.responseText);
 		}
 	}
-	Sys.Print('FindFile: can\'t find ' + filename + '\n');
+	console.log('FindFile: can\'t find ' + filename + '\n');
 	Draw.EndDisc();
 };
 
@@ -339,6 +348,7 @@ COM.LoadPackFile = function(packfile)
 
 COM.AddGameDirectory = function(dir)
 {
+	console.log('COM.AddGameDirectory\n');
 	var search = {filename: dir, pack: []};
 	var pak, i = 0;
 	for (;;)
@@ -354,6 +364,7 @@ COM.AddGameDirectory = function(dir)
 
 COM.InitFilesystem = function()
 {
+	console.log('COM.InitFilesystem\n');
 	var i, search;
 	
 	i = COM.CheckParm('-basedir');

@@ -18,6 +18,7 @@ VID.SetPalette = function()
 
 VID.Init = function()
 {
+	console.log('VID.Init\n');
 	document.getElementById('progress').style.display = 'none';
 	GL.Init();
 	VID.SetPalette();

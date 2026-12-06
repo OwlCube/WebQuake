@@ -42,6 +42,8 @@ Cmd.Execute = function()
 
 Cmd.StuffCmds_f = function()
 {
+	console.log("Cmd.StuffCmds_f");
+	console.log(COM.argv);
 	var i, s = false, build = '', c;
 	for (i = 0; i < COM.argv.length; ++i)
 	{
@@ -62,6 +64,7 @@ Cmd.StuffCmds_f = function()
 			build += (COM.argv[i] + ' ');
 			continue;
 		}
+		// Breaks "+mlook", must type "++mlook" in URI
 		if (c === 43)
 		{
 			s = true;
@@ -70,6 +73,7 @@ Cmd.StuffCmds_f = function()
 	}
 	if (build.length !== 0)
 		Cmd.text = build + '\n' + Cmd.text;
+		console.log(Cmd.text);
 };
 
 Cmd.Exec_f = function()
@@ -127,6 +131,7 @@ Cmd.functions = [];
 
 Cmd.Init = function()
 {
+	console.log('Cmd.Init\n');
 	Cmd.AddCommand('stuffcmds', Cmd.StuffCmds_f);
 	Cmd.AddCommand('exec', Cmd.Exec_f);
 	Cmd.AddCommand('echo', Cmd.Echo_f);

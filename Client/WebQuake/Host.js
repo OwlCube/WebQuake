@@ -42,6 +42,7 @@ Host.FindMaxClients = function()
 
 Host.InitLocal = function()
 {
+	console.log('Host.InitLocal\n');
 	Host.InitCommands();
 	Host.framerate = Cvar.RegisterVariable('host_framerate', '0');
 	Host.speeds = Cvar.RegisterVariable('host_speeds', '0');
@@ -97,7 +98,7 @@ Host.DropClient = function(crash)
 			PR.ExecuteProgram(PR.globals_int[PR.globalvars.ClientDisconnect]);
 			PR.globals_int[PR.globalvars.self] = saveSelf;
 		}
-		Sys.Print('Client ' + SV.GetClientName(client) + ' removed\n');
+		console.log('Client ' + SV.GetClientName(client) + ' removed\n');
 	}
 	NET.Close(client.netconnection);
 	client.netconnection = null;
@@ -285,6 +286,8 @@ Host.Frame = function()
 
 Host.Init = function()
 {
+	console.log('Host.Init\n');
+
 	Host.oldrealtime = Sys.FloatTime();
 	Cmd.Init();
 	V.Init();
@@ -311,14 +314,14 @@ Host.Init = function()
 	IN.Init();
 	Cmd.text = 'exec quake.rc\n' + Cmd.text;
 	Host.initialized = true;
-	Sys.Print('========Quake Initialized=========\n');
+	console.log('========Quake Initialized========\n');
 };
 
 Host.Shutdown = function()
 {
 	if (Host.isdown === true)
 	{
-		Sys.Print('recursive shutdown\n');
+		console.log('recursive shutdown\n');
 		return;
 	}
 	Host.isdown = true;
@@ -864,7 +867,7 @@ Host.Say = function(teamonly)
 		Host.ClientPrint(text);
 	}
 	Host.client = save;
-	Sys.Print(text.substring(1));
+	console.log(text.substring(1));
 };
 
 Host.Say_Team_f = function()
@@ -1028,7 +1031,7 @@ Host.Spawn_f = function()
 		PR.globals_int[PR.globalvars.self] = ent.num;
 		PR.ExecuteProgram(PR.globals_int[PR.globalvars.ClientConnect]);
 		if ((Sys.FloatTime() - client.netconnection.connecttime) <= SV.server.time)
-			Sys.Print(SV.GetClientName(client) + ' entered the game\n');
+			console.log(SV.GetClientName(client) + ' entered the game\n');
 		PR.ExecuteProgram(PR.globals_int[PR.globalvars.PutClientInServer]);
 	}
 
@@ -1396,6 +1399,7 @@ Host.Stopdemo_f = function()
 
 Host.InitCommands = function()
 {
+	console.log('Host.InitCommands\n');
 	Cmd.AddCommand('status', Host.Status_f);
 	Cmd.AddCommand('quit', Host.Quit_f);
 	Cmd.AddCommand('god', Host.God_f);

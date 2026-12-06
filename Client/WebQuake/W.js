@@ -4,6 +4,7 @@ W.lumps = [];
 
 W.LoadWadFile = function(filename)
 {
+	console.log('W.LoadWadFile\n');
 	var base = COM.LoadFile(filename);
 	if (base == null)
 		Sys.Error('W.LoadWadFile: couldn\'t load ' + filename);

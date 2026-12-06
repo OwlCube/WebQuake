@@ -2,6 +2,7 @@ Chase = {};
 
 Chase.Init = function()
 {
+	console.log('Chase.Init\n');
 	Chase.back = Cvar.RegisterVariable('chase_back', '100');
 	Chase.up = Cvar.RegisterVariable('chase_up', '16');
 	Chase.right = Cvar.RegisterVariable('chase_right', '0');

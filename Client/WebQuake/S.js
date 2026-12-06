@@ -13,6 +13,7 @@ S.known_sfx = [];
 
 S.Init = function()
 {
+	console.log('S.Init\n');
 	Con.Print('\nSound Initialization\n');
 	Cmd.AddCommand('play', S.Play);
 	Cmd.AddCommand('playvol', S.PlayVol);
@@ -726,6 +727,7 @@ S.LoadSound = function(s)
 
 	var sc = {};
 
+	console.log('S.LoadSound\n');
 	var data = COM.LoadFile('sound/' + s.name);
 	if (data == null)
 	{

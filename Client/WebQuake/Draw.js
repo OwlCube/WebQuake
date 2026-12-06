@@ -18,6 +18,7 @@ Draw.CharToConback = function(num, dest)
 
 Draw.Init = function()
 {
+	console.log('Draw.Init\n');
 	var i;
 
 	Draw.chars = new Uint8Array(W.GetLumpName('CONCHARS'));

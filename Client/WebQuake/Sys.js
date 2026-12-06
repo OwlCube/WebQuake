@@ -19,11 +19,14 @@ Sys.Quit = function()
 	throw new Error;
 };
 
+// Writes text to window's console, debugging function, makes it harder to trace where the log is coming from
+/*
 Sys.Print = function(text)
 {
 	if (window.console != null)
 		console.log(text);
 };
+*/
 
 Sys.Error = function(text)
 {
@@ -52,8 +55,10 @@ Sys.FloatTime = function()
 	return Date.now() * 0.001 - Sys.oldtime;
 };
 
+// Starts Program once window is loaded
 window.onload = function()
 {
+	console.log('window.onload\n');
 	if (Number.isNaN != null)
 		Q.isNaN = Number.isNaN;
 	else
@@ -61,42 +66,64 @@ window.onload = function()
 
 	var i;
 
+	// stores the ?* portion of the URI
 	var cmdline = decodeURIComponent(document.location.search);
+	//console.log('cmdline = ' + cmdline + '\n');
 	var location = document.location;
-	var argv = [location.href.substring(0, location.href.length - location.search.length)];
+	//console.log('location = ' + location + '\n');
+	//var argv = [location.href.substring(0, location.href.length - location.search.length)];
+	var argv = [];
+	//console.log('argv = ' + argv + '\n');
+
+	// Fisrt Character in cmdline is actually "?"
 	if (cmdline.charCodeAt(0) === 63)
 	{
+		console.log('?* portion of URI detected\n');
 		var text = '';
 		var quotes = false;
 		var c;
+		// 
 		for (i = 1; i < cmdline.length; ++i)
 		{
 			c = cmdline.charCodeAt(i);
+			// character is within the ASCII "!"-"~" range, continue onto next character
 			if ((c < 32) || (c > 127))
 				continue;
+			// character is the double-quotes ("), toggle quotes value
 			if (c === 34)
 			{
 				quotes = !quotes;
 				continue;
 			}
+			// character is space ( ) while not within quotes
 			if ((quotes === false) && (c === 32))
 			{
+				//console.log('argument stored, building new argument\n');
 				if (text.length === 0)
 					continue;
 				argv[argv.length] = text;
 				text = '';
 				continue;
 			}
+			// add the letter to the temporary text variable
 			text += cmdline.charAt(i);
+			//console.log(text + '\n');
 		}
+		// after
 		if (text.length !== 0)
 			argv[argv.length] = text;
+			//console.log('final argument, ' + argv[argv.length] + ', stored as ' + argv.length + '\n');
+			//console.log('all arguments: ');
+			//console.log(argv);
+			//console.log('\n');
 	}
 	COM.InitArgv(argv);
 
 	var elem = document.documentElement;
-	VID.width = (elem.clientWidth <= 320) ? 320 : elem.clientWidth;
-	VID.height = (elem.clientHeight <= 200) ? 200 : elem.clientHeight;
+	//VID.width = (elem.clientWidth <= 320) ? 320 : elem.clientWidth;
+	//VID.height = (elem.clientHeight <= 200) ? 200 : elem.clientHeight;
+	VID.width = 320;
+	VID.height = 200;
 
 	Sys.scantokey = [];
 	Sys.scantokey[8] = Key.k.backspace;
@@ -140,7 +167,6 @@ window.onload = function()
 
 	Sys.oldtime = Date.now() * 0.001;
 
-	Sys.Print('Host.Init\n');
 	Host.Init();
 
 	for (i = 0; i < Sys.events.length; ++i)

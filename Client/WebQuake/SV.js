@@ -2009,7 +2009,7 @@ SV.ReadClientMessage = function()
 		ret = NET.GetMessage(Host.client.netconnection);
 		if (ret === -1)
 		{
-			Sys.Print('SV.ReadClientMessage: NET.GetMessage failed\n');
+			console.log('SV.ReadClientMessage: NET.GetMessage failed\n');
 			return;
 		}
 		if (ret === 0)
@@ -2021,7 +2021,7 @@ SV.ReadClientMessage = function()
 				return;
 			if (MSG.badread === true)
 			{
-				Sys.Print('SV.ReadClientMessage: badread\n');
+				console.log('SV.ReadClientMessage: badread\n');
 				return;
 			}
 			cmd = MSG.ReadChar();
@@ -2051,7 +2051,7 @@ SV.ReadClientMessage = function()
 				SV.ReadClientMove();
 			else
 			{
-				Sys.Print('SV.ReadClientMessage: unknown command char\n');
+				console.log('SV.ReadClientMessage: unknown command char\n');
 				return;
 			}
 		}

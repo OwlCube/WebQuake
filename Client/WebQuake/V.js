@@ -398,6 +398,7 @@ V.RenderView = function()
 
 V.Init = function()
 {
+	console.log('V.Init\n');
 	Cmd.AddCommand('v_cshift', V.cshift_f);
 	Cmd.AddCommand('bf', V.BonusFlash_f);
 	Cmd.AddCommand('centerview', V.StartPitchDrift);

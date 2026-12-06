@@ -500,6 +500,7 @@ GL.StreamDrawColoredQuad = function(x, y, w, h, r, g, b, a)
 
 GL.Init = function()
 {
+	console.log('GL.Init\n');
 	VID.mainwindow = document.getElementById('mainwindow');
 	try
 	{

@@ -943,6 +943,7 @@ M.Quit_Key = function(k)
 // Menu Subsystem
 M.Init = function()
 {
+	console.log('M.Init\n');
 	Cmd.AddCommand('togglemenu', M.ToggleMenu_f);
 	Cmd.AddCommand('menu_main', M.Menu_Main_f);
 	Cmd.AddCommand('menu_singleplayer', M.Menu_SinglePlayer_f);

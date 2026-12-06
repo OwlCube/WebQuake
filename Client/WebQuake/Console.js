@@ -64,6 +64,7 @@ Con.Init = function()
 	Cmd.AddCommand('clear', Con.Clear_f);
 };
 
+// Writes msg to qconsole.log, logging function
 Con.Print = function(msg)
 {
 	if (Con.debuglog === true)
